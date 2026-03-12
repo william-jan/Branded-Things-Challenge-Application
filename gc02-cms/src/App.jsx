@@ -1,43 +1,31 @@
-import { useState } from "react"
-import LoginPage from "./components/LoginPage"
-import Navbar from "./components/Navbar"
-import Sidebar from "./components/Sidebar"
-import ProductTable from "./components/ProductTable"
-import ProductForm from "./components/ProductForm"
-import CategoryTable from "./components/CategoryTable"
-import AddStaffPage from "./components/AddStaffPage"
-import UploadImagePage from "./components/UploadImagePage"
-import HomePage from "./components/HomePage"
-import DetailPage from "./components/DetailPage"
+import { BrowserRouter, Routes, Route } from "react-router"
+import LoginPage from "./views/LoginPage"
+import HomePage from "./views/HomePage"
+import DetailPage from "./views/DetailPage"
+import AddProductPage from "./views/AddProductPage"
+import BaseLayout from "./views/BaseLayout"
+import CmsProductPage from "./views/CmsProductPage"
+import CategoryPage from "./views/CategoryPage"
+import AddUserPage from "./views/AddUserPage"
+
 
 function App() {
-  const [page, setPage] = useState("home")
-
   return (
-    <>
-      {page === "home" && <HomePage setPage={setPage} />}
-      {page === "detail" && <DetailPage setPage={setPage} />}
-      {page === "login" && <LoginPage setPage={setPage} />}
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
 
-      {page !== "home" && page !== "detail" && page !== "login" && (
-        <div className="p-5">
-          <Navbar />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/detail/:id" element={<DetailPage />} />
 
-          <div className="mt-5 flex gap-5">
-            <Sidebar setPage={setPage} />
-
-            <main className="flex-1 p-5 bg-white border-2 border-black rounded-2xl shadow-[2px_2px_0px_rgba(0,0,0,1)]">
-              {page === "products" && <ProductTable setPage={setPage} />}
-              {page === "addProduct" && <ProductForm title="Add Product" />}
-              {page === "editProduct" && <ProductForm title="Edit Product" />}
-              {page === "uploadImage" && <UploadImagePage />}
-              {page === "categories" && <CategoryTable />}
-              {page === "addStaff" && <AddStaffPage />}
-            </main>
-          </div>
-        </div>
-      )}
-    </>
+        <Route element={<BaseLayout />}>
+          <Route path="/cms" element={<CmsProductPage />} />
+          <Route path="/cms/add" element={<AddProductPage />} />
+          <Route path="/cms/categories" element={<CategoryPage />} />
+          <Route path="/cms/add-user" element={<AddUserPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 

@@ -1,4 +1,6 @@
+import axios from "axios"
 import { useState } from "react"
+import { useNavigate } from "react-router"
 import Button from "./Button"
 
 export default function AddStaffPage() {
@@ -7,12 +9,43 @@ export default function AddStaffPage() {
   const [password, setPassword] = useState("")
   const [phoneNumber, setPhoneNumber] = useState("")
   const [address, setAddress] = useState("")
+  const navigate = useNavigate()
+
+  async function handleSubmit(event) {
+    try {
+      event.preventDefault()
+
+      await axios.post(
+        "https://api.p2.gc01aio.foxhub.space/apis/auth/add-user",
+        {
+          username,
+          email,
+          password,
+          phoneNumber,
+          address,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.access_token}`,
+          },
+        }
+      )
+
+      navigate("/cms")
+    } catch (error) {
+      console.log(error)
+      alert(error.response.data.message)
+    }
+  }
 
   return (
     <div>
       <h2 className="text-2xl font-bold mb-4">Add Staff</h2>
 
-      <div className="max-w-xl p-5 bg-blue-200 border-2 border-black rounded-2xl shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+      <form
+        onSubmit={handleSubmit}
+        className="max-w-xl p-5 bg-blue-200 border-2 border-black rounded-2xl shadow-[2px_2px_0px_rgba(0,0,0,1)]"
+      >
         <div className="mb-4">
           <label className="block mb-2 font-medium">Username</label>
           <input
@@ -62,20 +95,8 @@ export default function AddStaffPage() {
           ></textarea>
         </div>
 
-        <Button
-          text="Add Staff"
-          type="button"
-          onClick={() =>
-            console.log({
-              username,
-              email,
-              password,
-              phoneNumber,
-              address,
-            })
-          }
-        />
-      </div>
+        <Button text="Add Staff" type="submit" />
+      </form>
     </div>
   )
 }

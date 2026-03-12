@@ -1,34 +1,7 @@
-export default function ProductTable({ setPage }) {
-  const products = [
-    {
-      id: 1,
-      name: "Oversized T-Shirt",
-      category: "Tops",
-      price: 199000,
-      stock: 15,
-    },
-    {
-      id: 2,
-      name: "Slim Fit Jeans",
-      category: "Bottoms",
-      price: 349000,
-      stock: 10,
-    },
-    {
-      id: 3,
-      name: "Wooden Dining Chair",
-      category: "Furniture",
-      price: 899000,
-      stock: 5,
-    },
-    {
-      id: 4,
-      name: "Modern Table Lamp",
-      category: "Lighting",
-      price: 459000,
-      stock: 7,
-    },
-  ]
+import { useNavigate } from "react-router"
+
+export default function ProductTable({ products, handleDelete }) {
+  const navigate = useNavigate()
 
   return (
     <div>
@@ -40,9 +13,9 @@ export default function ProductTable({ setPage }) {
             <tr>
               <th className="border-2 border-black px-4 py-2">Id</th>
               <th className="border-2 border-black px-4 py-2">Name</th>
-              <th className="border-2 border-black px-4 py-2">Category</th>
               <th className="border-2 border-black px-4 py-2">Price</th>
               <th className="border-2 border-black px-4 py-2">Stock</th>
+              <th className="border-2 border-black px-4 py-2">Image</th>
               <th className="border-2 border-black px-4 py-2">Action</th>
             </tr>
           </thead>
@@ -53,15 +26,28 @@ export default function ProductTable({ setPage }) {
                 <tr key={product.id}>
                   <td className="border-2 border-black px-4 py-2">{product.id}</td>
                   <td className="border-2 border-black px-4 py-2">{product.name}</td>
-                  <td className="border-2 border-black px-4 py-2">{product.category}</td>
                   <td className="border-2 border-black px-4 py-2">{product.price}</td>
                   <td className="border-2 border-black px-4 py-2">{product.stock}</td>
                   <td className="border-2 border-black px-4 py-2">
+                    <img
+                      src={product.imgUrl}
+                      alt={product.name}
+                      className="w-16 h-16 object-cover rounded-lg border"
+                    />
+                  </td>
+                  <td className="border-2 border-black px-4 py-2">
                     <div className="flex gap-2">
-                      <button className="px-3 py-1 bg-yellow-300 border-2 border-black rounded-xl" onClick={() => setPage("editProduct")}>
+                      <button
+                        className="px-3 py-1 bg-yellow-300 border-2 border-black rounded-xl"
+                        onClick={() => navigate(`/cms/edit/${product.id}`)}
+                      >
                         Edit
                       </button>
-                      <button className="px-3 py-1 bg-red-400 border-2 border-black rounded-xl text-white">
+
+                      <button
+                        className="px-3 py-1 bg-red-400 border-2 border-black rounded-xl text-white"
+                        onClick={() => handleDelete(product.id)}
+                      >
                         Delete
                       </button>
                     </div>

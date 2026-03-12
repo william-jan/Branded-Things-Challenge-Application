@@ -1,13 +1,35 @@
+import axios from "axios"
 import { useState } from "react"
-import Button from "./Button"
+import { Navigate, useNavigate } from "react-router"
+import Button from "../components/Button"
 
-export default function LoginPage({ setPage }) {
+export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const navigate = useNavigate()
 
-  function handleLogin(event) {
-    event.preventDefault()
-    setPage("products")
+  async function handleLogin(event) {
+    try {
+      event.preventDefault()
+
+      const { data } = await axios.post(
+        "https://api.p2.gc01aio.foxhub.space/apis/auth/login",
+        {
+          email,
+          password,
+        }
+      )
+
+      localStorage.setItem("access_token", data.data.token)
+      navigate("/cms")
+    } catch (error) {
+      console.log(error)
+      alert(error.response.data.message)
+    }
+  }
+
+  if (localStorage.access_token) {
+    return <Navigate to="/cms" />
   }
 
   return (

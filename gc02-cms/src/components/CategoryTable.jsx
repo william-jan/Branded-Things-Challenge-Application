@@ -1,11 +1,4 @@
-export default function CategoryTable() {
-  const categories = [
-    { id: 1, name: "Tops" },
-    { id: 2, name: "Bottoms" },
-    { id: 3, name: "Furniture" },
-    { id: 4, name: "Lighting" },
-  ]
-
+export default function CategoryTable({ categories }) {
   return (
     <div>
       <h2 className="text-2xl font-bold mb-4">Category List</h2>
