@@ -28,7 +28,7 @@ export default function CmsProductPage() {
     }
   }
 
-  async function handleDelete(id) {
+  async function handleDelete(id, name) {
     try {
       await axios.delete(
         `https://api.p2.gc01aio.foxhub.space/apis/products/products/${id}`,
@@ -39,13 +39,43 @@ export default function CmsProductPage() {
         }
       )
 
+      Toastify({
+        text: `${name} successfully deleted`,
+        duration: 3000,
+        close: true,
+        gravity: "bottom",
+        position: "right",
+        style: {
+          background: "#86EFAC",
+          color: "black",
+        },
+      }).showToast()
+
       fetchProducts()
     } catch (error) {
       console.log(error)
-      alert(error.response.data.message)
+
+      let message = "Failed to delete product"
+
+      if (error.response) {
+        message = error.response.data.message
+      } else {
+        message = error.message
+      }
+
+      Toastify({
+        text: message,
+        duration: 3000,
+        close: true,
+        gravity: "bottom",
+        position: "right",
+        style: {
+          background: "#FCA5A5",
+          color: "black",
+        },
+      }).showToast()
     }
   }
-
   useEffect(() => {
     fetchProducts()
   }, [])

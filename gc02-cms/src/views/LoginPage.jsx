@@ -1,6 +1,7 @@
 import axios from "axios"
 import { useState } from "react"
-import { Navigate, useNavigate } from "react-router"
+import { Link, Navigate, useNavigate } from "react-router"
+import Toastify from "toastify-js"
 import Button from "../components/Button"
 
 export default function LoginPage() {
@@ -21,10 +22,42 @@ export default function LoginPage() {
       )
 
       localStorage.setItem("access_token", data.data.token)
+
+      Toastify({
+        text: "Login success",
+        duration: 3000,
+        close: true,
+        gravity: "bottom",
+        position: "right",
+        style: {
+          background: "#86EFAC",
+          color: "black",
+        },
+      }).showToast()
+
       navigate("/cms")
     } catch (error) {
       console.log(error)
-      alert(error.response.data.message)
+
+      let message = "Login failed"
+
+      if (error.response) {
+        message = error.response.data.message
+      } else {
+        message = error.message
+      }
+
+      Toastify({
+        text: message,
+        duration: 3000,
+        close: true,
+        gravity: "bottom",
+        position: "right",
+        style: {
+          background: "#FCA5A5",
+          color: "black",
+        },
+      }).showToast()
     }
   }
 
@@ -58,7 +91,15 @@ export default function LoginPage() {
             />
           </div>
 
-          <Button text="Login" type="submit" />
+          <div className="mt-4 flex items-center gap-3">
+            <Button text="Login" type="submit" />
+            <Link
+              to="/"
+              className="inline-block px-4 py-2 bg-yellow-300 border-2 border-black rounded-2xl shadow-[2px_2px_0px_rgba(0,0,0,1)]"
+            >
+              Back to Public
+            </Link>
+          </div>
         </form>
       </div>
     </div>

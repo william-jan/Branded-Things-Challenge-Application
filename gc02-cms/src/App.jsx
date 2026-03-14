@@ -7,6 +7,8 @@ import BaseLayout from "./views/BaseLayout"
 import CmsProductPage from "./views/CmsProductPage"
 import CategoryPage from "./views/CategoryPage"
 import AddUserPage from "./views/AddUserPage"
+import EditProductPage from "./views/EditProductPage"
+import UploadImagePage from "./views/UploadImagePage"
 
 
 function App() {
@@ -21,6 +23,8 @@ function App() {
         <Route element={<BaseLayout />}>
           <Route path="/cms" element={<CmsProductPage />} />
           <Route path="/cms/add" element={<AddProductPage />} />
+          <Route path="/cms/edit/:id" element={<EditProductPage />} />
+          <Route path="/cms/upload/:id" element={<UploadImagePage />} />
           <Route path="/cms/categories" element={<CategoryPage />} />
           <Route path="/cms/add-user" element={<AddUserPage />} />
         </Route>
